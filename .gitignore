@@ -1,0 +1,43 @@
+# WORK/ is a scratch directory: ~88 MB of experiment renders, diag scripts,
+# extracted game resources and probe logs. Track only the deliverable.
+# Whitelist, so new scratch files stay untracked automatically.
+
+*
+
+# --- repository scaffolding ---------------------------------------------
+!.gitignore
+!README.md
+!FORMATS.md
+!docs/
+!docs/**
+
+# --- the tool ------------------------------------------------------------
+!WarpathTool/
+!WarpathTool/**
+
+# --- never build output --------------------------------------------------
+WarpathTool/bin/
+WarpathTool/obj/
+*.user
+*.suo
+
+# --- never game data -----------------------------------------------------
+# ext/ holds 537 resources extracted from the retail disc (.gaf/.tim/.vab/.sst).
+# They are copyrighted and must never be committed, even to a private repo.
+ext/
+*.RSC
+*.rsc
+*.BSD
+*.bsd
+*.TAF
+*.taf
+*.GAF
+*.gaf
+*.TIM
+*.tim
+*.VAB
+*.vab
+*.SST
+*.sst
+*.STR
+*.str
