@@ -33,7 +33,7 @@ namespace WarpathTool
                     }
                 }
             }
-            File.WriteAllLines(@"D:\Warpath Jurassic Park\WORK\clipprobe.txt", rows);
+            File.WriteAllLines(Path.Combine(Environment.CurrentDirectory, "clipprobe.txt"), rows);
             Console.WriteLine($"wrote {rows.Count} rows");
         }
     }

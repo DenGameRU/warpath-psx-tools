@@ -252,16 +252,8 @@ namespace WarpathTool
 
         void TryAutoFindGame()
         {
-            string[] cands =
-            {
-                @"D:\Warpath Jurassic Park",
-                @"C:\Warpath Jurassic Park",
-                Path.GetFullPath(Path.Combine(Application.StartupPath, "..", "..", "..", "..", "..")),
-            };
-            foreach (var c in cands)
-            {
-                if (Directory.Exists(Path.Combine(c, "DATA"))) { LoadGame(c); return; }
-            }
+            string root = Core.GamePaths.Root;
+            if (root != null) { LoadGame(root); return; }
             _status.Text = "  Папка игры не найдена — нажмите «Открыть папку игры…».";
         }
 
