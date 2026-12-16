@@ -111,6 +111,12 @@ namespace WarpathTool
             }
 
 
+            if (args.Length >= 1 && args[0] == "--texregress")
+            {
+                TexRegress.Run(args.Length > 1 ? args[1] : "texregress");
+                return;
+            }
+
             string openFolder = null, selectName = null;
             bool play = false;
             for (int i = 0; i + 1 < args.Length; i++)

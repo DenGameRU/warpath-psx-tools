@@ -61,6 +61,15 @@ namespace WarpathTool.Core
         {
             if (pose == null || pose.Length < m.VertexCount) pose = m.Positions;
             UseVertexColors = false;
+            // Must be cleared explicitly. This renderer instance is shared by the
+            // whole window, so opening an arena first leaves UseAtlas = true with
+            // that arena's canvas still attached. A GAF triangle's Unk1 is an
+            // attribute word, not a texture-page id, so the atlas branch would
+            // sample the arena's VRAM with dinosaur UVs and the model came out
+            // untextured. Every entry point owns its texture state.
+            UseAtlas = false;
+            Atlas = null;
+            Exposure = 1f;
             RenderMesh(pose, m.Triangles, tex, null);
         }
 
@@ -76,6 +85,8 @@ namespace WarpathTool.Core
         {
             UseVertexColors = true;
             UseAtlas = false;
+            Atlas = null;
+            Exposure = 1f;
             // Level geometry has no consistent winding order (it is a heightfield-like
             // arena), so backface culling would eat most of the mesh. Force it off.
             bool savedCull = BackfaceCull;
